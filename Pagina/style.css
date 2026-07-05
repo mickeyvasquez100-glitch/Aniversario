@@ -1,0 +1,635 @@
+/* =========================
+   RESET GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background: #050510;
+    color: white;
+}
+
+/* =========================
+   FONDO NOCTURNO BASE
+========================= */
+
+body {
+    background: radial-gradient(ellipse at bottom, #0b0c2a 0%, #050510 100%);
+}
+
+/* =========================
+   CONTENEDORES PRINCIPALES
+========================= */
+
+section {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* =========================
+   GLASSMORPHISM BASE
+========================= */
+
+.glass {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    padding: 30px;
+    width: 90%;
+    max-width: 1000px;
+    transition: transform 0.3s ease;
+}
+
+.glass:hover {
+    transform: translateY(-5px);
+}
+
+/* =========================
+   TIPOGRAFÍA
+========================= */
+
+h1, h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #ffb6d9;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #ffd6ec;
+}
+
+p {
+    text-align: center;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff4d8d, #7b2ff7);
+    color: white;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   PANTALLA DE BIENVENIDA
+========================= */
+
+#welcome {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.welcome-box {
+    text-align: center;
+}
+
+/* =========================
+   LUNA
+========================= */
+
+.moon {
+    position: fixed;
+    top: 60px;
+    right: 80px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 30% 30%, #fff, #d6d6ff 60%, #8a8aff);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(180, 180, 255, 0.6);
+    z-index: 1;
+    animation: floatMoon 6s ease-in-out infinite;
+}
+
+@keyframes floatMoon {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+#stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: transparent;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* =========================
+   ESTRELLAS FUGACES
+========================= */
+
+#shooting-stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.shooting-star {
+    position: absolute;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    opacity: 0;
+    transform: rotate(-45deg);
+    animation: shoot 3s linear infinite;
+}
+
+@keyframes shoot {
+    0% {
+        opacity: 0;
+        transform: translateX(0) translateY(0) rotate(-45deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-600px) translateY(600px) rotate(-45deg);
+    }
+}
+
+/* =========================
+   CORAZONES FLOTANTES
+========================= */
+
+#hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d8d;
+    font-size: 18px;
+    animation: floatHeart 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   CAPAS DE FONDO
+========================= */
+
+#stars, #shooting-stars {
+    pointer-events: none;
+}
+
+/* =========================
+   SECCIONES GENERALES
+========================= */
+
+.section {
+    margin: 40px auto;
+}
+
+/* =========================
+   CARTA ROMÁNTICA
+========================= */
+
+#letter {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    min-height: 150px;
+    padding: 10px;
+    border-left: 3px solid #ff4d8d;
+    padding-left: 20px;
+    color: #ffe6f2;
+}
+
+/* efecto cursor máquina de escribir */
+#letter::after {
+    content: "|";
+    animation: blink 0.8s infinite;
+    margin-left: 5px;
+    color: #ff4d8d;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* =========================
+   CONTADORES
+========================= */
+
+.counterContainer {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.counterBox {
+    flex: 1;
+    min-width: 200px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.06);
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.counterBox h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: #ffd6ec;
+}
+
+.counterBox span {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff4d8d;
+}
+
+/* =========================
+   FRASES ROMÁNTICAS
+========================= */
+
+#phrase {
+    text-align: center;
+    font-size: 1.4rem;
+    color: #ffd6ec;
+    min-height: 40px;
+    transition: opacity 0.5s ease;
+}
+
+/* =========================
+   ALBUM DE FOTOS
+========================= */
+
+.album {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px;
+}
+
+.album img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.album img:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   GALERÍA
+========================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(#ff4d8d, #7b2ff7);
+}
+
+.event {
+    position: relative;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.event::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    background: #ff4d8d;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.event:hover {
+    transform: translateX(5px);
+}
+
+/* =========================
+   MÚSICA
+========================= */
+
+audio {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 10px;
+    outline: none;
+}
+
+/* =========================
+   BOTÓN SORPRESA
+========================= */
+
+#surpriseButton {
+    margin-top: 10px;
+}
+
+/* mensaje oculto */
+#specialMessage {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255, 77, 141, 0.15);
+    border: 1px solid rgba(255, 77, 141, 0.4);
+    display: none;
+    text-align: center;
+    color: #ffe6f2;
+}
+
+/* =========================
+   CONFETI
+========================= */
+
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    background: #ff4d8d;
+    opacity: 0.9;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* =========================
+   FUEGOS ARTIFICIALES CANVAS
+========================= */
+
+#fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* =========================
+   RESPONSIVE BÁSICO
+========================= */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .glass {
+        padding: 20px;
+        width: 95%;
+    }
+
+    .album img {
+        width: 160px;
+        height: 200px;
+    }
+
+}
+
+/* =========================
+   ANIMACIONES GENERALES
+========================= */
+
+.glass,
+.counterBox,
+.event,
+.album img,
+.gallery img {
+    will-change: transform;
+}
+
+/* suavizado global de interacción */
+* {
+    scroll-behavior: smooth;
+}
+
+/* =========================
+   EFECTOS HOVER EXTRA
+========================= */
+
+.glass:hover {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.gallery img:hover {
+    filter: brightness(1.1) saturate(1.2);
+}
+
+.album img:hover {
+    filter: brightness(1.1);
+}
+
+/* =========================
+   SCROLL REVEAL (BASE)
+========================= */
+
+.section {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   DETALLES GLOBALES
+========================= */
+
+h1, h2, h3 {
+    letter-spacing: 0.5px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* selección de texto bonita */
+::selection {
+    background: #ff4d8d;
+    color: white;
+}
+
+/* =========================
+   AJUSTES RESPONSIVE FINAL
+========================= */
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .counterContainer {
+        flex-direction: column;
+    }
+
+    .album {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .album img {
+        width: 90%;
+        height: auto;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================
+   OPTIMIZACIÓN FINAL
+========================= */
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
